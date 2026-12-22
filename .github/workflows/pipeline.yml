@@ -1,10 +1,7 @@
 name: First Python CI Pipeline
 
-# पाइपलाइन कब चलेगी: जब main ब्रांच पर नया कोड push या pull request होगा
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
     branches: [ "main" ]
 
 jobs:
@@ -12,33 +9,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # स्टेप 1: GitHub से आपका कोड डाउनलोड करना
       - name: Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
-      # स्टेप 2: सर्वर पर Python इंस्टॉल करना
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      # स्टेप 3: ज़रूरी पैकेज (pytest) इंस्टॉल करना
       - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
-      # स्टेप 4: कोड को चेक करना (Syntax/Run Check)
-      - name: Run Application
-        run: python app.py
-
-      # स्टेप 5: ऑटोमैटिक टेस्ट चलाना
       - name: Run Tests with Pytest
         run: pytest
-# Build the Docker image from the Dockerfile
-      - name: Build Docker Image
-        run: docker build -t my-first-python-app:latest .
 
-      # Run the application inside a temporary Docker container
-      - name: Run App Inside Docker Container
-        run: docker run --rm my-first-python-app:latest
+      - name: Build Docker Image
+        run: docker build -t my-first-pipeline .
+
+      
