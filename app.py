@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -10,7 +10,7 @@ def greet(name):
 
 @app.route("/")
 def home():
-    return f"<h1>{greet('Keshav')}</h1><p>2 + 3 = {add(2, 3)}</p><p>Status: Live on Production Server!</p>"
+    return render_template("index.html", message=greet("Keshav"), result=add(2, 3))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
