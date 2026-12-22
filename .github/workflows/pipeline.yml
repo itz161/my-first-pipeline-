@@ -35,3 +35,10 @@ jobs:
       # स्टेप 5: ऑटोमैटिक टेस्ट चलाना
       - name: Run Tests with Pytest
         run: pytest
+# Build the Docker image from the Dockerfile
+      - name: Build Docker Image
+        run: docker build -t my-first-python-app:latest .
+
+      # Run the application inside a temporary Docker container
+      - name: Run App Inside Docker Container
+        run: docker run --rm my-first-python-app:latest
