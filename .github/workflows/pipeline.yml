@@ -14,11 +14,11 @@ jobs:
     steps:
       # स्टेप 1: GitHub से आपका कोड डाउनलोड करना
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # स्टेप 2: सर्वर पर Python इंस्टॉल करना
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
