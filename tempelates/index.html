@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keshav's CI/CD Pipeline</title>
+    <title>Keshav's Live Currency Converter</title>
     <style>
         body {
             margin: 0;
@@ -16,63 +16,116 @@
             min-height: 100vh;
         }
         .card {
-            background: rgba(30, 41, 59, 0.9);
+            background: rgba(30, 41, 59, 0.95);
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 36px;
+            padding: 32px;
             width: 90%;
             max-width: 420px;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
         .badge {
             display: inline-block;
-            background: #10b981;
-            color: #022c22;
-            font-weight: bold;
-            font-size: 13px;
-            padding: 6px 14px;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            padding: 5px 12px;
             border-radius: 999px;
-            margin-bottom: 18px;
-        }
-        h1 {
-            margin: 0 0 12px 0;
-            font-size: 26px;
-            color: #38bdf8;
-        }
-        p {
-            color: #cbd5e1;
-            margin: 8px 0;
-            font-size: 16px;
-        }
-        .result-box {
-            margin-top: 22px;
-            padding: 14px;
-            background: #0f172a;
-            border-radius: 10px;
-            border: 1px solid #38bdf8;
-            font-size: 18px;
-            font-weight: bold;
-            color: #e0f2fe;
-        }
-        .footer {
-            margin-top: 20px;
             font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        h1 { margin: 8px 0 20px; font-size: 24px; }
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
             color: #94a3b8;
+            margin: 12px 0 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+        .row > div { flex: 1; }
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #2563eb; }
+        .result {
+            margin-top: 20px;
+            padding: 14px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid #3b82f6;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+        .error {
+            margin-top: 16px;
+            color: #f87171;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="badge">LIVE ON PRODUCTION</div>
-        <h1>{{ message }}</h1>
-        <p>Automated CI/CD Pipeline is running smoothly.</p>
-        <div class="result-box">
-            2 + 3 = {{ result }}
-        </div>
-        <div class="footer">
-            Powered by GitHub Actions • Docker • Render
-        </div>
+        <span class="badge">LIVE EXCHANGE RATES</span>
+        <h1>Currency Converter</h1>
+
+        <form method="POST">
+            <label>Amount</label>
+            <input type="number" step="any" name="amount" value="{{ amount }}" required>
+
+            <div class="row">
+                <div>
+                    <label>From</label>
+                    <select name="from_curr">
+                        {% for code in ["USD", "INR", "EUR", "GBP", "JPY", "AUD", "CAD", "AED"] %}
+                        <option value="{{ code }}" {% if from_curr == code %}selected{% endif %}>{{ code }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>To</label>
+                    <select name="to_curr">
+                        {% for code in ["INR", "USD", "EUR", "GBP", "JPY", "AUD", "CAD", "AED"] %}
+                        <option value="{{ code }}" {% if to_curr == code %}selected{% endif %}>{{ code }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Convert</button>
+        </form>
+
+        {% if result %}
+            <div class="result">{{ amount }} {{ from_curr }} = {{ result }}</div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
     </div>
 </body>
 </html>
